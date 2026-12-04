@@ -1,0 +1,645 @@
+{
+  "generated_at_utc": "2026-12-04T13:50:33Z",
+  "chapters_count": 37,
+  "total_runtime_s": 35.52,
+  "results": [
+    {
+      "chapter": 1,
+      "title_fr": "Introduction : Couverture FX Corporate EUR/USD (Forward vs Option & Arbitrage)",
+      "title_en": "Introduction: Corporate EUR/USD Hedging (Forward vs Option & Arbitrage)",
+      "data_date": "2026-11-23",
+      "source": "FRED (DEXUSEU, SOFR, ECB €STR)",
+      "metrics": {
+        "EUR/USD Spot": "1.0894",
+        "SOFR / €STR": "3.93% / 2.44%",
+        "Forward 6M CIP": "1.0975",
+        "Vol réalisée 1Y": "5.57%",
+        "Prime Put 6M ATM": "1.55% (169 k$)",
+        "Arbitrage si +120 pb": "+129.1 k$ PV sans risque"
+      },
+      "takeaway_fr": "Le forward supprime 100 % du risque de baisse mais coupe la hausse ; l'option préserve le gain au prix d'une prime financée par la vol réalisée.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch01.png",
+      "script": "chapters/ch01_introduction.py",
+      "runtime_s": 5.28
+    },
+    {
+      "chapter": 2,
+      "title_fr": "Marchés de Futures : Moteur de Mark-to-Market & Appels de Marge WTI",
+      "title_en": "Futures Markets: Daily Mark-to-Market & Margin Call Engine on WTI",
+      "data_date": "2026-12-01",
+      "source": "FRED (DCOILWTICO — WTI Daily)",
+      "metrics": {
+        "Position": "Long 10 contrats (10 000 bbl)",
+        "WTI début → fin": "$59.47 → $86.72",
+        "P&L cumulé 1Y": "+272.5 k$",
+        "Nombre d'appels de marge": "4",
+        "Cash mobilisé en appels": "40.3 k$",
+        "Max perte journalière": "-184.1 k$"
+      },
+      "takeaway_fr": "Même sur une position rentable ou neutre à terme, le risque de liquidité des appels de marge quotidiens doit être dimensionné dès l'entrée.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch02.png",
+      "script": "chapters/ch02_futures_margins.py",
+      "runtime_s": 0.58
+    },
+    {
+      "chapter": 3,
+      "title_fr": "Couverture par Futures : Cross-Hedging Kérosène (Jet Fuel vs Heating Oil/WTI)",
+      "title_en": "Hedging Strategies: Airline Jet Fuel Cross-Hedge (Real FRED Energy Data)",
+      "data_date": "2026-12-01",
+      "source": "FRED (DJFUELUSGULF, DHOILNYH, DCOILWTICO, DCOILBRENTEU)",
+      "metrics": {
+        "h* Heating Oil": "0.834 (ρ=0.873, R²=76.2%)",
+        "h* WTI / Brent": "1.336 (R²=53.8%) / 1.109 (R²=52.6%)",
+        "Exposition compagnie": "2 000 000 gal",
+        "Contrats HO optimaux": "40 contrats (exact 39.7)",
+        "Risque de base résiduel": "23.8% de variance"
+      },
+      "takeaway_fr": "Le Heating Oil surclasse WTI et Brent pour couvrir le Jet Fuel en minimisant le risque de base — cas d'école de couverture corporate.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch03.png",
+      "script": "chapters/ch03_cross_hedging.py",
+      "runtime_s": 0.63
+    },
+    {
+      "chapter": 4,
+      "title_fr": "Marchés de Taux : Bootstrap Zéro-Coupon US Treasury, Forward & Convexité",
+      "title_en": "Interest Rates: US Treasury Zero-Curve Bootstrap, Forwards & Convexity",
+      "data_date": "12/03/2026",
+      "source": "U.S. Dept. of the Treasury Daily Par Yield Curve",
+      "metrics": {
+        "2Y / 10Y / 30Y Par": "4.86% / 5.08% / 5.42%",
+        "Zéro 10Y / Fwd 5Y5Y": "5.05% / 5.22%",
+        "Duration / Convexité 10Y": "7.96 ans / 72.9",
+        "DV01 (par 100$ nominal)": "$0.0792",
+        "Erreur à +200 pb (Dur vs Dur+Conv)": "1.36$ → 0.088$"
+      },
+      "takeaway_fr": "La convexité divise par plus de 15 l'erreur d'approximation sur un choc de 200 pb — cœur du suivi des OCI obligataires en ALM.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch04.png",
+      "script": "chapters/ch04_interest_rates.py",
+      "runtime_s": 0.63
+    },
+    {
+      "chapter": 5,
+      "title_fr": "Prix Forward & Futures : Cost-of-Carry (S&P 500, EUR/USD) & Convenience Yield",
+      "title_en": "Forward & Futures Pricing: Cost-of-Carry & Commodity Convenience Yield",
+      "data_date": "12/03/2026",
+      "source": "FRED (SP500, DEXUSEU, ECB €STR, WTI) + US Treasury",
+      "metrics": {
+        "S&P 500 Spot → Fwd 1Y": "7401.26 → 7650.16 (+3.36%)",
+        "EUR/USD Spot → Fwd 1Y": "1.0894 → 1.1138 (+244 pips)",
+        "EUR/USD Fwd 5Y": "1.2296 (+1402 pips)",
+        "Différentiel USD–EUR 1Y": "+2.21%",
+        "WTI / Brent Spot": "$86.72 / $98.28"
+      },
+      "takeaway_fr": "Le différentiel de taux USD–EUR explique l'intégralité des points de terme EUR/USD ; en commodités, le déport révèle un convenience yield positif.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch05.png",
+      "script": "chapters/ch05_forward_futures_pricing.py",
+      "runtime_s": 0.68
+    },
+    {
+      "chapter": 6,
+      "title_fr": "Futures de Taux : Facteur de Conversion, CTD & Couverture Duration (UST 10Y)",
+      "title_en": "Interest Rate Futures: Conversion Factor, CTD Identification & Duration Hedge",
+      "data_date": "12/03/2026",
+      "source": "U.S. Dept. of the Treasury Yield Curve + CME 6% Convention",
+      "metrics": {
+        "CTD identifiée": "UST 3.50% 6.5Y (CF=0.8756)",
+        "Prix Future CTD": "106.09",
+        "Duration CTD": "5.83 ans",
+        "Portefeuille à couvrir": "50 M$ (Duration 6,10 ans)",
+        "Contrats à vendre": "Short 493 contrats TY (exact 492.8)"
+      },
+      "takeaway_fr": "Sous la convention 6 % du CME, lorsque les taux sont sous 6 %, les obligations de duration courte/coupon élevé tendent à devenir CTD ; la couverture se calibre toujours sur la duration de la CTD.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch06.png",
+      "script": "chapters/ch06_rate_futures.py",
+      "runtime_s": 0.31
+    },
+    {
+      "chapter": 7,
+      "title_fr": "Swaps : Valorisation IRS 5Y 100 M$, Key-Rate DV01 & Cross-Currency EUR/USD",
+      "title_en": "Swaps: 5Y $100M IRS Valuation, Key-Rate DV01 & EUR/USD Cross-Currency Swap",
+      "data_date": "12/03/2026",
+      "source": "US Treasury Par Curve + FRED (ECB €STR, EUR/USD)",
+      "metrics": {
+        "Taux Swap USD 5Y au pair": "4.920%",
+        "MtM Swap Receveur 4,25%": "-2.94 M$",
+        "DV01 Parallèle (100 M$)": "44.1 k$/pb",
+        "Somme Key-Rate DV01": "44.1 k$/pb",
+        "Cross-Currency EUR 5Y": "EUR 2.66% vs USD 4.92% (spot 1.0894)"
+      },
+      "takeaway_fr": "Plus de 85 % du DV01 d'un IRS 5Y se concentre sur le pilier 5 ans (flux de principal) — clé de la couverture de courbe en salle taux.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch07.png",
+      "script": "chapters/ch07_swaps.py",
+      "runtime_s": 1.07
+    },
+    {
+      "chapter": 8,
+      "title_fr": "Titrisation & Crise 2007 : Cascade ABS, CDO de Mezzanine & Risque de Corrélation",
+      "title_en": "Securitization & 2007 Crisis: ABS Waterfall, Mezzanine CDO & Correlation Cliff",
+      "data_date": "2026-12-03",
+      "source": "FRED (MORTGAGE30US) + Modèle Copule Vasicek",
+      "metrics": {
+        "Taux hypothécaire US 30Y": "7.21%",
+        "Perte ABS Senior (pool -15%)": "0.0%",
+        "Perte ABS Mezz (pool -15%)": "66.7%",
+        "Perte CDO Senior 'AAA' (pool -15%)": "48.7%",
+        "EL CDO Senior (ρ=0,05 → ρ=0,50)": "0.22% → 9.79%"
+      },
+      "takeaway_fr": "À 15 % de perte sur les prêts, la tranche ABS Senior reste intacte (0 %) tandis que le CDO Senior noté AAA sur tranches Mezzanine perd 48,7 %.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch08.png",
+      "script": "chapters/ch08_securitization_2007.py",
+      "runtime_s": 0.68
+    },
+    {
+      "chapter": 9,
+      "title_fr": "Crédit & Coûts de Financement (XVA) : EE, PFE 95%, CVA, DVA & FVA sur IRS 5Y",
+      "title_en": "Counterparty Credit & XVA: EE, PFE 95%, CVA, DVA & FVA on 5Y IRS",
+      "data_date": "12/03/2026",
+      "source": "US Treasury Curve + FRED (ICE BofA BBB & AA OAS)",
+      "metrics": {
+        "Spread Contrepartie BBB / Banque AA": "118 pb / 67 pb",
+        "Pic EE / PFE 95%": "1.46 M$ / 6.19 M$",
+        "CVA (coût crédit client)": "51.4 k$ (1.17 pb/an)",
+        "DVA (crédit propre banque)": "32.2 k$",
+        "FVA (coût financement)": "-2.6 k$"
+      },
+      "takeaway_fr": "La bosse d'exposition (diffusion vs amortissement) explique pourquoi un sales taux doit intégrer le CVA (~2 pb/an pour un client BBB non collatéralisé) dans son prix client.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch09.png",
+      "script": "chapters/ch09_xva_cva_dva.py",
+      "runtime_s": 0.47
+    },
+    {
+      "chapter": 10,
+      "title_fr": "Marchés d'Options : Valeur Intrinsèque vs Valeur Temps & Marge CBOE (S&P 500)",
+      "title_en": "Mechanics of Options Markets: Intrinsic vs Time Value & CBOE Margin (S&P 500)",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS1)",
+      "metrics": {
+        "S&P 500 / VIX": "7401.26 / 18.38%",
+        "Call 6M ATM (K=7400)": "442.9 pts (5.98%)",
+        "Pic valeur temps (ATM)": "442.3 pts",
+        "Marge vendeur nu CBOE (1x)": "1923.2 pts (26.0% du spot)"
+      },
+      "takeaway_fr": "La valeur temps culmine à la monnaie (incertitude maximale sur l'exercice) et s'effondre aux extrêmes ITM/OTM.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch10.png",
+      "script": "chapters/ch10_option_markets.py",
+      "runtime_s": 0.43
+    },
+    {
+      "chapter": 11,
+      "title_fr": "Propriétés des Options : Parité Call-Put & Valeur d'Exercice Anticipé",
+      "title_en": "Properties of Stock Options: Put-Call Parity & Early Exercise Bounds",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS1)",
+      "metrics": {
+        "Erreur max Parité Call-Put": "1.82e-12 (exacte)",
+        "Taux sans risque 1Y (DGS1)": "4.72%",
+        "Prime exercice anticipé Put ATM": "+35.56 pts (+9.45%)",
+        "Call Américain vs Européen (q=0)": "716.52 vs 717.37 (écart ≈ 0)"
+      },
+      "takeaway_fr": "Avec un taux 1Y à 4,72 %, l'exercice anticipé d'un Put américain ITM vaut la peine pour encaisser K et le placer au taux sans risque ; un Call sans dividende ne s'exerce jamais avant maturité.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch11.png",
+      "script": "chapters/ch11_option_properties.py",
+      "runtime_s": 0.61
+    },
+    {
+      "chapter": 12,
+      "title_fr": "Stratégies d'Options : Structuration Bull Spread, Butterfly, Straddle & Collar",
+      "title_en": "Trading Strategies: Bull Spread, Butterfly, Straddle & Zero-Cost Collar",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS6MO)",
+      "metrics": {
+        "Bull Call Spread (0/+6%)": "Coût 2.54% · Gain max 3.46%",
+        "Butterfly (±6%)": "Coût 1.06% · Ratio gain/coût 4.7x",
+        "Straddle ATM 6M": "Coût 10.29% · Breakeven ±10.3%",
+        "Collar (±6%)": "Flux net -1.28% (quasi zero-cost)"
+      },
+      "takeaway_fr": "Le collar permet à un institutionnel de protéger 94 % de son portefeuille actions en finançant le put par la vente de hausse au-delà de +6 %.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch12.png",
+      "script": "chapters/ch12_option_strategies.py",
+      "runtime_s": 0.9
+    },
+    {
+      "chapter": 13,
+      "title_fr": "Arbres Binomiaux CRR : Convergence BSM & Frontière d'Exercice Américain",
+      "title_en": "Binomial Trees: CRR Convergence to BSM & American Put Exercise Frontier",
+      "data_date": "2026-12-03",
+      "source": "FRED (NASDAQCOM, VXNCLS, DGS1)",
+      "metrics": {
+        "NASDAQ / VXN": "24773 / 26.46%",
+        "BSM vs CRR(300) Européen": "2016.45 vs 2014.29 (écart 2.15)",
+        "Put Américain CRR(300)": "2134.88 (+118.43 pts)",
+        "Seuil exercice à t=0.5a": "78.5% du strike"
+      },
+      "takeaway_fr": "L'arbre CRR converge en O(1/N) vers BSM avec oscillations pair/impair et capture exactement la frontière optimale d'exercice anticipé.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch13.png",
+      "script": "chapters/ch13_binomial_trees.py",
+      "runtime_s": 0.62
+    },
+    {
+      "chapter": 14,
+      "title_fr": "Wiener & Lemme d'Itô : Validation GBM, Queues Épaisses & Drag de Volatilité (S&P 500)",
+      "title_en": "Wiener Processes & Itô's Lemma: Empirical GBM & Volatility Drag on S&P 500",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, 1738 séances réelles)",
+      "metrics": {
+        "μ arithmétique / μ composé": "13.97% / 11.90%",
+        "Volatilité annualisée σ": "20.34%",
+        "Skewness / Excess Kurtosis": "-0.63 / 14.66 (queues épaisses)",
+        "Correction d'Itô (½σ²T)": "Théorique 2.068% vs MC 2.075%"
+      },
+      "takeaway_fr": "Le lemme d'Itô crée un écart exact de ½σ² entre rendement moyen et rendement composé ; en réalité, le kurtosis élevé du S&P 500 motive les modèles à sauts/vol stochastique.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch14.png",
+      "script": "chapters/ch14_wiener_ito.py",
+      "runtime_s": 0.8
+    },
+    {
+      "chapter": 15,
+      "title_fr": "Black-Scholes-Merton : Vérification EDP & Prime de Risque de Volatilité (VIX vs RV)",
+      "title_en": "Black-Scholes-Merton: PDE Verification & S&P 500 Volatility Risk Premium",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS1)",
+      "metrics": {
+        "Call 6M ATM S&P 500": "442.30 pts (Δ=0.573, Γ=0.0404)",
+        "Résidu EDP BSM": "-3.55e-15 (identité exacte)",
+        "VIX / RV 21j actuels": "18.38% / 31.42%",
+        "VRP moyenne (2020–2026)": "+3.81 pts (85.9% des jours > 0)"
+      },
+      "takeaway_fr": "Le VIX cote en moyenne au-dessus de la volatilité réalisée (prime d'assurance) : vendre de la vol encaisse ce portage mais expose aux chocs de queue.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch15.png",
+      "script": "chapters/ch15_black_scholes_merton.py",
+      "runtime_s": 0.45
+    },
+    {
+      "chapter": 16,
+      "title_fr": "Stock-Options Salariés (ESO) : Arbre Hull-White (Vesting, Turnover & Dilution)",
+      "title_en": "Employee Stock Options: Hull-White Tree (Vesting, Early Exercise & Dilution)",
+      "data_date": "2026-12-02",
+      "source": "FRED (DGS10, VXNCLS)",
+      "metrics": {
+        "Taux 10Y / Vol Tech (VXN)": "5.07% / 26.5%",
+        "BSM 10Y naïf": "$50.12",
+        "ESO Hull-White (M=2,0 · exit 6%)": "$32.92 (-34.3% vs BSM)",
+        "Valeur ajustée dilution (10%)": "$29.93"
+      },
+      "takeaway_fr": "La non-transférabilité, la période d'acquisition (vesting) et l'exercice anticipé sous-optimal réduisent fortement le coût comptable IFRS 2 par rapport à un BSM 10 ans.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch16.png",
+      "script": "chapters/ch16_employee_stock_options.py",
+      "runtime_s": 0.52
+    },
+    {
+      "chapter": 17,
+      "title_fr": "Options Indices & Devises : Garman-Kohlhagen (EUR/USD) & Assurance Portefeuille",
+      "title_en": "Options on Stock Indices & Currencies: Garman-Kohlhagen FX & Portfolio Insurance",
+      "data_date": "2026-11-23",
+      "source": "FRED (DEXUSEU, SOFR, ECB €STR, SP500, VIXCLS)",
+      "metrics": {
+        "EUR/USD Spot / Fwd 1Y": "1.0894 / 1.1057 (vol 5.57%)",
+        "Call EUR/USD ATM 1Y": "2.17% du nominal",
+        "Symétrie Call EUR / Put USD": "Erreur 2.43e-17 (exacte)",
+        "Assurance fonds 25 M$ (β=1,15)": "Coût 780 k$ (3.12%)"
+      },
+      "takeaway_fr": "En FX, un Call EUR contre USD est mathématiquement identique à un Put USD contre EUR ; en actions, l'assurance par Puts indiciels ajuste le nombre d'options par le bêta.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch17.png",
+      "script": "chapters/ch17_index_fx_options.py",
+      "runtime_s": 0.68
+    },
+    {
+      "chapter": 18,
+      "title_fr": "Options sur Futures : Modèle Black-76 & Exercice Anticipé Symétrique (WTI)",
+      "title_en": "Futures Options & Black-76: WTI Pricing & Symmetric Early Exercise Premium",
+      "data_date": "2026-12-01",
+      "source": "FRED (DCOILWTICO, DGS1)",
+      "metrics": {
+        "WTI Future proxy / Vol 1Y": "$86.72 / 60.9%",
+        "Call ATM 1Y Black-76": "$19.80/bbl",
+        "Prime anticipée Call ITM": "+$0.40/bbl",
+        "Prime anticipée Put ITM": "+$0.45/bbl"
+      },
+      "takeaway_fr": "Contrairement aux actions sans dividende, un Call américain sur future (q = r) possède une vraie prime d'exercice anticipé symétrique à celle du Put.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch18.png",
+      "script": "chapters/ch18_futures_options.py",
+      "runtime_s": 0.93
+    },
+    {
+      "chapter": 19,
+      "title_fr": "Les Grecques : Backtest Delta-Hedging & Attribution Gamma-Thêta sur S&P 500 Réel",
+      "title_en": "The Greek Letters: Real S&P 500 Delta-Hedging Backtest & Gamma-Theta Attribution",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS : 2026-09-02 → 2026-12-02)",
+      "metrics": {
+        "Vol vendue (VIX) vs Vol réalisée": "15.20% vs 19.99%",
+        "Prime Call 3M ATM encaissée": "260.2 pts",
+        "P&L final Hedge Quotidien": "-45.0 pts (-17.3% prime)",
+        "Attribution -½Γ(ΔS²-σ²S²dt)": "-46.3 pts",
+        "P&L final Hedge Hebdomadaire": "-94.2 pts"
+      },
+      "takeaway_fr": "Le P&L réel d'un book couvert en delta suit presque exactement l'intégrale Gamma-Thêta : vendre de la vol au-dessus de la réalisée génère un portage positif net.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch19.png",
+      "script": "chapters/ch19_greeks_delta_hedging.py",
+      "runtime_s": 1.42
+    },
+    {
+      "chapter": 20,
+      "title_fr": "Smile de Volatilité : Skew SABR & Densité Risque-Neutre (Breeden-Litzenberger)",
+      "title_en": "Volatility Smiles: Equity Skew vs FX Smile & Breeden-Litzenberger Density",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS6MO)",
+      "metrics": {
+        "VIX ATM 6M": "18.38%",
+        "Skew 90%–110% (S&P 500)": "+3.69 pts de vol",
+        "Prob. krach (-15%) BSM plat": "10.30%",
+        "Prob. krach (-15%) Implicite Skew": "9.33% (0.91x BSM)"
+      },
+      "takeaway_fr": "Le skew négatif des actions traduit une queue gauche risque-neutre nettement plus lourde que la loi log-normale (effets levier + crashophobia).",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch20.png",
+      "script": "chapters/ch20_volatility_smile.py",
+      "runtime_s": 0.63
+    },
+    {
+      "chapter": 21,
+      "title_fr": "Procédures Numériques : Benchmark CRR, Trinomial, Crank-Nicolson & Monte Carlo CV",
+      "title_en": "Numerical Procedures: CRR, Trinomial, Crank-Nicolson PDE & Control-Variate MC",
+      "data_date": "2026-12-02",
+      "source": "FRED (VIXCLS, DGS1)",
+      "metrics": {
+        "BSM Exact (Put 1Y ATM)": "$5.0822",
+        "CRR / Trinomial (N=200)": "$5.0729 / $5.0735",
+        "EDP Crank-Nicolson (200×200)": "$5.0863 (erreur 41.67 pb)",
+        "MC Antithétique + CV (50k)": "$5.1191 (erreur 369.52 pb)"
+      },
+      "takeaway_fr": "Crank-Nicolson atteint la précision en 2e ordre sans instabilité, tandis que les variables antithétiques + contrôle divisent l'erreur Monte Carlo par 4 à 8.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch21.png",
+      "script": "chapters/ch21_numerical_methods.py",
+      "runtime_s": 1.17
+    },
+    {
+      "chapter": 22,
+      "title_fr": "VaR & Expected Shortfall (FRTB) : Portefeuille Multi-Actifs 10 M$ & Backtest Bâle",
+      "title_en": "Value at Risk & FRTB Expected Shortfall: $10M Multi-Asset Portfolio Backtest",
+      "data_date": "2026-12-04",
+      "source": "FRED (SP500, NASDAQ, NIKKEI, EURUSD, WTI)",
+      "metrics": {
+        "VaR 99% 1j (Hist vs Normale)": "290 k$ vs 294 k$",
+        "ES 97,5% 1j FRTB (Hist)": "404 k$ (10j : 1277 k$)",
+        "VaR 99% 1j Monte Carlo": "300 k$",
+        "Backtest Bâle (250 séances)": "7 exceptions → Zone Jaune (5–9)"
+      },
+      "takeaway_fr": "La VaR historique dépasse nettement la VaR gaussienne à cause des queues épaisses ; l'Expected Shortfall 97,5 % (norme FRTB) capture la sévérité au-delà du quantile.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch22.png",
+      "script": "chapters/ch22_var_expected_shortfall.py",
+      "runtime_s": 1.21
+    },
+    {
+      "chapter": 23,
+      "title_fr": "Volatilités & Corrélations : Calibration GARCH(1,1) MLE vs EWMA sur S&P 500 & WTI",
+      "title_en": "Estimating Volatilities & Correlations: GARCH(1,1) MLE vs EWMA (S&P 500 & WTI)",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500 & WTI, 1738 séances)",
+      "metrics": {
+        "Paramètres GARCH(1,1)": "α=0.145, β=0.816, α+β=0.9614",
+        "Vol long terme √V_L": "18.63%",
+        "Prévision GARCH 1M → 1Y": "24.6% → 19.6%",
+        "Corrélation EWMA SP500/WTI": "-0.40 (plage -1.00 à +0.83)"
+      },
+      "takeaway_fr": "Contrairement à l'EWMA, GARCH(1,1) intègre le retour à la moyenne (α+β < 1) et génère une structure par terme réaliste de la volatilité.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch23.png",
+      "script": "chapters/ch23_vol_corr_garch.py",
+      "runtime_s": 0.95
+    },
+    {
+      "chapter": 24,
+      "title_fr": "Risque de Crédit : Échelle OAS Réelle (AA → CCC) & Modèle Structurel de Merton",
+      "title_en": "Credit Risk: Real ICE BofA OAS Hazard Ladder & Merton Structural Model",
+      "data_date": "2026-12-02",
+      "source": "FRED (ICE BofA AA, IG, BBB, HY, CCC OAS & DGS5)",
+      "metrics": {
+        "OAS AA / BBB / HY / CCC": "67 / 118 / 348 / 1346 pb",
+        "PD 5Y implicite BBB / HY": "9.4% / 25.2%",
+        "Merton : Actif V0 / Vol σ_V": "68.86 Md$ / 14.33%",
+        "Distance-to-Default / Spread": "DD=1.60σ · PD 5Y=5.43% · Spread=13 pb"
+      },
+      "takeaway_fr": "L'action s'analyse comme un Call sur les actifs de la firme (Merton) ; les spreads de marché intègrent une prime de risque systématique bien au-dessus des défauts historiques.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch24.png",
+      "script": "chapters/ch24_credit_risk_merton.py",
+      "runtime_s": 0.69
+    },
+    {
+      "chapter": 25,
+      "title_fr": "Dérivés de Crédit : Pricer CDS 5Y (CS01, Upfront) & Tranches CDO Copule",
+      "title_en": "Credit Derivatives: 5Y CDS Pricer (CS01, Upfront) & Gaussian Copula CDO Tranches",
+      "data_date": "12/03/2026",
+      "source": "US Treasury Curve + FRED (ICE BofA BBB & HY OAS)",
+      "metrics": {
+        "CDS 5Y BBB (10 M$, cpn 100 pb)": "Par 118 pb · Upfront +75.9 k$ · CS01 4,215 $/pb",
+        "CDS 5Y HY (10 M$, cpn 500 pb)": "Par 348 pb · Upfront -586.2 k$ · CS01 3,857 $/pb",
+        "CDO Equity 0–3% (ρ=15% → 55%)": "2002 → 1205 pb",
+        "CDO Senior 7–15% (ρ=15% → 55%)": "279.3 → 392.1 pb"
+      },
+      "takeaway_fr": "La corrélation agit en sens opposé sur l'Equity (short corrélation : moins chère quand ρ monte) et le Senior (long corrélation : explose en crise systémique).",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch25.png",
+      "script": "chapters/ch25_credit_derivatives_cds.py",
+      "runtime_s": 0.64
+    },
+    {
+      "chapter": 26,
+      "title_fr": "Options Exotiques : Barrière, Asiatique, Lookback & Autocallable Phoenix",
+      "title_en": "Exotic Options: Barrier, Asian, Lookback & Phoenix Autocallable Note",
+      "data_date": "2026-12-02",
+      "source": "FRED (SP500, VIXCLS, DGS1)",
+      "metrics": {
+        "Vanille / Asiatique Arithm.": "8.86% / 4.98% (-44%)",
+        "Down-and-Out (85%) / Down-and-In": "8.61% / 0.25%",
+        "Lookback Flottant": "14.55% (1.64x vanille)",
+        "Autocall Phoenix 1Y (barrière 75%)": "Coupon annuel équitable = 13.58%/an"
+      },
+      "takeaway_fr": "L'Asiatique réduit la prime de ~45 % grâce au lissage de variance ; l'Autocall finance un coupon élevé par la vente d'un Down-and-In Put 75 %.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch26.png",
+      "script": "chapters/ch26_exotic_options.py",
+      "runtime_s": 0.82
+    },
+    {
+      "chapter": 27,
+      "title_fr": "Modèles Avancés : Heston, Sauts de Merton & Monte Carlo Américain (LSM)",
+      "title_en": "Advanced Models: Heston Stochastic Vol, Merton Jumps & Longstaff-Schwartz MC",
+      "data_date": "2026-12-02",
+      "source": "FRED (VIXCLS, DGS1)",
+      "metrics": {
+        "Skew Heston (85% vs 115%)": "22.9% vs 14.3%",
+        "Skew Merton Jumps (85% vs 115%)": "23.8% vs 14.4%",
+        "Put Américain 1Y (LSM vs CRR)": "$5.514 vs $5.564 (écart 0.051$)"
+      },
+      "takeaway_fr": "Les sauts creusent un skew court terme marqué tandis que Heston génère un skew persistant ; Longstaff-Schwartz étend l'exercice américain aux payoffs multi-facteurs.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch27.png",
+      "script": "chapters/ch27_advanced_numerical.py",
+      "runtime_s": 1.99
+    },
+    {
+      "chapter": 28,
+      "title_fr": "Martingales & Numéraire : Option d'Échange Margrabe (NASDAQ vs S&P 500)",
+      "title_en": "Martingales & Measures: Margrabe Outperformance Option (NASDAQ vs S&P 500)",
+      "data_date": "2026-12-02",
+      "source": "FRED (NASDAQCOM, SP500, DGS1)",
+      "metrics": {
+        "Vol 1Y NDX / SP500 / ρ": "21.4% / 15.0% / ρ=0.966",
+        "Vol spread effective σ_eff": "7.92%",
+        "Margrabe Exact (1Y)": "3.157% du nominal",
+        "MC Mesure Q vs Numéraire S2": "3.140% vs 3.127% (exactement équivalents)"
+      },
+      "takeaway_fr": "Choisir S2 comme numéraire réduit un problème à 2 actifs en une martingale 1D indépendante du taux sans risque r — base du pricing des options de spread et de taux.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch28.png",
+      "script": "chapters/ch28_martingales_numeraire.py",
+      "runtime_s": 0.4
+    },
+    {
+      "chapter": 29,
+      "title_fr": "Dérivés de Taux (Black-76) : Caps, Floors 5Y & Swaption Européenne 2Y×5Y",
+      "title_en": "Interest Rate Derivatives: Black-76 5Y Caps/Floors & 2Y×5Y Swaption",
+      "data_date": "12/03/2026",
+      "source": "U.S. Dept. of the Treasury Daily Par Yield Curve",
+      "metrics": {
+        "Cap / Floor 5Y ATM (100 M$)": "2.65 M$ (K=4.92%)",
+        "Parité Cap − Floor = Swap": "Écart = $4.66e-10 (exacte)",
+        "Taux Swap Forward 2Y×5Y": "5.052%",
+        "Swaption Payer 2Y×5Y ATM (100 M$)": "2.26 M$ (226 pb upfront)"
+      },
+      "takeaway_fr": "Le Cap protège un emprunteur à taux variable contre la hausse des taux (plafond), tandis que la Swaption 2Y×5Y vend la protection sur la courbe future à des trésoriers ou assureurs.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch29.png",
+      "script": "chapters/ch29_rate_derivatives_black.py",
+      "runtime_s": 0.7
+    },
+    {
+      "chapter": 30,
+      "title_fr": "Convexité, Timing & Quantos : Ajustement CMS 5Y & Call Quanto Nikkei en USD",
+      "title_en": "Convexity, Timing & Quantos: CMS Convexity Adjustment & Nikkei USD Quanto",
+      "data_date": "2026-12-04",
+      "source": "FRED (NIKKEI225, DEXJPUS) + US Treasury Curve",
+      "metrics": {
+        "Ajustement Convexité CMS 5Y (T=5a)": "+15.2 pb (4.92% → 5.07%)",
+        "Nikkei 225 / USDJPY": "59,945 / 159.28",
+        "Corrélation réelle ρ(Nikkei, JPY/USD)": "-0.088 (vol NK 30.3%, FX 8.1%)",
+        "Call Natif JPY vs Call Quanto USD": "11.29% vs 10.94%"
+      },
+      "takeaway_fr": "La corrélation négative Nikkei/Yen augmente le drift quanto (-ρ·σ_S·σ_FX > 0) et renchérit mécaniquement un Call Nikkei quanto en USD.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch30.png",
+      "script": "chapters/ch30_convexity_timing_quantos.py",
+      "runtime_s": 0.66
+    },
+    {
+      "chapter": 31,
+      "title_fr": "Modèles de Taux Court : Calibration Vasicek & CIR sur T-Bill 3M (2020–2026)",
+      "title_en": "Equilibrium Short-Rate Models: Vasicek & CIR Calibrated to Real US 3M T-Bill",
+      "data_date": "12/03/2026",
+      "source": "FRED (DGS3MO) + U.S. Treasury Yield Curve",
+      "metrics": {
+        "Paramètres OU estimés": "a=0.126, b=6.50%, σ_Vas=0.55%",
+        "Condition de Feller (CIR)": "2ab/σ² = 7.08 (respectée)",
+        "10Y Marché vs Vasicek / CIR": "5.08% vs 5.25% / 5.19%"
+      },
+      "takeaway_fr": "Les modèles d'équilibre (Vasicek/CIR) capturent le retour à la moyenne mais ne collent pas exactement à la courbe du jour — d'où le passage aux modèles sans arbitrage (Ch. 32).",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch31.png",
+      "script": "chapters/ch31_short_rate_equilibrium.py",
+      "runtime_s": 0.77
+    },
+    {
+      "chapter": 32,
+      "title_fr": "Taux Court Sans Arbitrage : Arbre Trinomial Hull-White 1F & Obligation Callable 10Y NC3",
+      "title_en": "No-Arbitrage Short-Rate: Exact Hull-White 1F Trinomial Tree & 10Y NC3 Callable Bond",
+      "data_date": "12/03/2026",
+      "source": "U.S. Dept. of the Treasury Daily Par Yield Curve",
+      "metrics": {
+        "Erreur fit courbe P(0, 10Y)": "1.11e-16 (calibrage exact)",
+        "Obligation 10Y 5,50% Straight": "103.55%",
+        "Obligation 10Y NC3 Callable": "98.92%",
+        "Valeur Call Bermudien intégré": "4.63% du pair (62 pb/an)"
+      },
+      "takeaway_fr": "L'arbre Hull-White reproduit la courbe zéro-coupon au centième de pb près et capture exactement la convexité négative des obligations callable vendues en DCM/Structuration.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch32.png",
+      "script": "chapters/ch32_no_arbitrage_hull_white.py",
+      "runtime_s": 0.86
+    },
+    {
+      "chapter": 33,
+      "title_fr": "HJM, LMM & Multi-Courbes : PCA 3-Facteurs US Treasury & Actualisation OIS",
+      "title_en": "HJM, LMM & Multi-Curve: 3-Factor US Yield Curve PCA & OIS Dual-Curve Pricing",
+      "data_date": "12/03/2026",
+      "source": "FRED (DGS3MO–DGS30, 1729 séances) + US Treasury",
+      "metrics": {
+        "Variance expliquée (PC1+PC2+PC3)": "95.6% (75.8% / 13.9% / 6.0%)",
+        "Swap 5Y Mono-courbe vs Multi-courbe": "4.920% vs 5.146% (+22.6 pb)",
+        "Caplet LMM 4Y→5Y ATM (MC Q^T)": "34.8 pb de nominal"
+      },
+      "takeaway_fr": "Trois facteurs (Niveau, Pente, Courbure) expliquent >97 % des mouvements réels de la courbe US ; le cadre multi-courbes sépare strictement actualisation OIS et projection des taux forwards.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch33.png",
+      "script": "chapters/ch33_hjm_lmm_multicurve.py",
+      "runtime_s": 0.71
+    },
+    {
+      "chapter": 34,
+      "title_fr": "Swaps Non-Standard : Amortissable, Accreting & Range Accrual Structuré",
+      "title_en": "Swaps Revisited: Amortizing, Accreting & Digital Range Accrual Structuring",
+      "data_date": "12/03/2026",
+      "source": "U.S. Dept. of the Treasury Daily Par Yield Curve",
+      "metrics": {
+        "Taux par Bullet / Amortissable / Accreting": "4.920% / 4.886% / 4.943%",
+        "Écart Amortissable vs Bullet": "-3.4 pb (pente courbe)",
+        "Range Accrual [3,0%–5,75%]": "Prob. moyenne corridor 63.9%",
+        "Coupon Range Accrual équitable": "7.60% (+268 pb vs swap)"
+      },
+      "takeaway_fr": "Un swap amortissable pondère davantage les maturités courtes (taux plus bas en courbe croissante) ; le Range Accrual vend de la volatilité digitale pour booster le coupon client.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch34.png",
+      "script": "chapters/ch34_swaps_revisited.py",
+      "runtime_s": 0.87
+    },
+    {
+      "chapter": 35,
+      "title_fr": "Climat, Énergie & Assurance : Call HDD Hiver Paris (Open-Meteo) & Gaz Naturel",
+      "title_en": "Weather, Energy & Insurance: Paris Real HDD Call & Natural Gas Mean Reversion",
+      "data_date": "2026-12-01",
+      "source": "Open-Meteo Paris (2021–2025) + FRED (DHHNGSP)",
+      "metrics": {
+        "HDD Hiver Paris (moy. ± σ)": "1696 ± 78 HDD (base 18°C)",
+        "Call HDD Paris (5 000 €/HDD)": "Strike 1700 → Prime équitable 142 k€",
+        "Gaz Henry Hub Spot": "$3.14/MMBtu",
+        "Vitesse retour moyenne Gaz (κ)": "κ=7.38/an (demi-vie 24 séances)"
+      },
+      "takeaway_fr": "Les dérivés climatiques (non corrélés aux marchés financiers → prix actuariel pur) couvrent les énergéticiens contre les hivers doux ; l'énergie présente un fort retour à la moyenne.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch35.png",
+      "script": "chapters/ch35_weather_energy_insurance.py",
+      "runtime_s": 1.36
+    },
+    {
+      "chapter": 36,
+      "title_fr": "Options Réelles : Différer, Étendre & Abandonner un Projet Énergie (WTI)",
+      "title_en": "Real Options: Delay, Expand & Abandon Valuation on WTI Energy Project",
+      "data_date": "2026-12-01",
+      "source": "FRED (DCOILWTICO, DGS5)",
+      "metrics": {
+        "Volatilité WTI 1Y / Taux 5Y": "60.9% / 4.91%",
+        "VAN Statique (DCF naïf)": "-5.0 M$ (rejeté à tort)",
+        "Option de Différer (licence 3a)": "+34.3 M$",
+        "Option Abandon (75 M$) / Expansion": "+27.6 M$ / +17.8 M$ → VAN totale +40.4 M$"
+      },
+      "takeaway_fr": "Contrairement au DCF statique qui pénalise l'incertitude, les options réelles montrent que la volatilité crée de la valeur dès que le management dispose d'une flexibilité asymétrique.",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch36.png",
+      "script": "chapters/ch36_real_options.py",
+      "runtime_s": 1.9
+    },
+    {
+      "chapter": 37,
+      "title_fr": "Mésaventures & Leçons : Crise de Liquidité Metallgesellschaft & Levier LTCM",
+      "title_en": "Derivatives Mishaps & Lessons: Metallgesellschaft Liquidity Squeeze & LTCM Leverage",
+      "data_date": "2026-12-01",
+      "source": "FRED (DCOILWTICO, BAMLH0A0HYM2 2020–2026)",
+      "metrics": {
+        "Chute réelle WTI pic → creux": "$123.64 → $55.44 (-55%)",
+        "Drain de marge Stack-and-Roll (50M bbl)": "-3.41 Md$ de cash immédiat",
+        "Écartement max HY OAS (2020–2026)": "259 pb → 461 pb (+202 pb)",
+        "Choc +200 pb à levier 25x (LTCM)": "Perte 100 % des fonds propres (ruine)"
+      },
+      "takeaway_fr": "Une couverture économiquement neutre (Metallgesellschaft) tue par asymétrie de liquidité (cash immédiat vs gain différé) ; le levier excessif transforme un choc de corrélation temporaire en faillite (LTCM).",
+      "chart": "/Users/yaniskharbouch/Desktop/Sales-CIB/hull-projects/outputs/charts/ch37.png",
+      "script": "chapters/ch37_mishaps_lessons.py",
+      "runtime_s": 1.49
+    }
+  ]
+}

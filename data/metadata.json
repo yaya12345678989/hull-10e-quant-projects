@@ -1,0 +1,288 @@
+{
+  "fetched_at_utc": "2026-12-04T13:37:17Z",
+  "histories": {},
+  "fred": {
+    "SOFR": {
+      "series": "SOFR",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1728,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 3.93
+    },
+    "DFF": {
+      "series": "DFF",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 2528,
+      "start": "2020-01-01",
+      "end": "2026-12-02",
+      "last_value": 3.89
+    },
+    "DGS1MO": {
+      "series": "DGS1MO",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.29
+    },
+    "DGS3MO": {
+      "series": "DGS3MO",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.33
+    },
+    "DGS6MO": {
+      "series": "DGS6MO",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.52
+    },
+    "DGS1": {
+      "series": "DGS1",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.72
+    },
+    "DGS2": {
+      "series": "DGS2",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.86
+    },
+    "DGS5": {
+      "series": "DGS5",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 4.91
+    },
+    "DGS10": {
+      "series": "DGS10",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 5.07
+    },
+    "DGS30": {
+      "series": "DGS30",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 5.42
+    },
+    "IG_OAS": {
+      "series": "BAMLC0A0CM",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 785,
+      "start": "2023-12-04",
+      "end": "2026-12-02",
+      "last_value": 0.94
+    },
+    "HY_OAS": {
+      "series": "BAMLH0A0HYM2",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 786,
+      "start": "2023-12-04",
+      "end": "2026-12-02",
+      "last_value": 3.48
+    },
+    "BBB_OAS": {
+      "series": "BAMLC0A4CBBB",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 786,
+      "start": "2023-12-04",
+      "end": "2026-12-02",
+      "last_value": 1.18
+    },
+    "VIX": {
+      "series": "VIXCLS",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1773,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 18.38
+    },
+    "WTI_SPOT": {
+      "series": "DCOILWTICO",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-01",
+      "last_value": 86.72
+    },
+    "BRENT_SPOT": {
+      "series": "DCOILBRENTEU",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1751,
+      "start": "2020-01-02",
+      "end": "2026-12-01",
+      "last_value": 98.28
+    },
+    "NATGAS_SPOT": {
+      "series": "DHHNGSP",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1730,
+      "start": "2020-01-02",
+      "end": "2026-12-01",
+      "last_value": 3.14
+    },
+    "EURUSD_FRED": {
+      "series": "DEXUSEU",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1723,
+      "start": "2020-01-02",
+      "end": "2026-11-23",
+      "last_value": 1.0894
+    },
+    "GBPUSD_FRED": {
+      "series": "DEXUSUK",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1723,
+      "start": "2020-01-02",
+      "end": "2026-11-23",
+      "last_value": 1.3023
+    },
+    "USDJPY_FRED": {
+      "series": "DEXJPUS",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1723,
+      "start": "2020-01-02",
+      "end": "2026-11-23",
+      "last_value": 159.28
+    },
+    "SP500_FRED": {
+      "series": "SP500",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1739,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 7401.26
+    },
+    "ECB_ESTR": {
+      "series": "ECBESTRVOLWGTTRMDMNRT",
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "rows": 1775,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 2.445
+    },
+    "NASDAQ": {
+      "series": "NASDAQCOM",
+      "source": "FRED",
+      "rows": 1740,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 24773.02
+    },
+    "DJIA": {
+      "series": "DJIA",
+      "source": "FRED",
+      "rows": 1740,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 51156.87
+    },
+    "NIKKEI": {
+      "series": "NIKKEI225",
+      "source": "FRED",
+      "rows": 1690,
+      "start": "2020-01-06",
+      "end": "2026-12-04",
+      "last_value": 59944.73
+    },
+    "JETFUEL": {
+      "series": "DJFUELUSGULF",
+      "source": "FRED",
+      "rows": 1729,
+      "start": "2020-01-02",
+      "end": "2026-12-01",
+      "last_value": 3.338
+    },
+    "HEATOIL": {
+      "series": "DHOILNYH",
+      "source": "FRED",
+      "rows": 1729,
+      "start": "2020-01-02",
+      "end": "2026-12-01",
+      "last_value": 3.654
+    },
+    "T10YIE": {
+      "series": "T10YIE",
+      "source": "FRED",
+      "rows": 1731,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 2.13
+    },
+    "AA_OAS": {
+      "series": "BAMLC0A2CAA",
+      "source": "FRED",
+      "rows": 786,
+      "start": "2023-12-04",
+      "end": "2026-12-02",
+      "last_value": 0.67
+    },
+    "CCC_OAS": {
+      "series": "BAMLH0A3HYC",
+      "source": "FRED",
+      "rows": 786,
+      "start": "2023-12-04",
+      "end": "2026-12-02",
+      "last_value": 13.46
+    },
+    "VXN": {
+      "series": "VXNCLS",
+      "source": "FRED",
+      "rows": 1741,
+      "start": "2020-01-02",
+      "end": "2026-12-02",
+      "last_value": 26.46
+    },
+    "MORTGAGE30": {
+      "series": "MORTGAGE30US",
+      "source": "FRED",
+      "rows": 362,
+      "start": "2020-01-02",
+      "end": "2026-12-03",
+      "last_value": 7.21
+    }
+  },
+  "options": {},
+  "us_treasury": {
+    "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "rows": 231,
+    "latest": {
+      "Date": "12/03/2026",
+      "1 Mo": 4.29,
+      "1.5 Month": 4.3,
+      "2 Mo": 4.35,
+      "3 Mo": 4.34,
+      "4 Mo": 4.45,
+      "6 Mo": 4.52,
+      "1 Yr": 4.71,
+      "2 Yr": 4.86,
+      "3 Yr": 4.89,
+      "5 Yr": 4.92,
+      "7 Yr": 4.99,
+      "10 Yr": 5.08,
+      "20 Yr": 5.47,
+      "30 Yr": 5.42
+    }
+  },
+  "paris_weather": {
+    "source": "Open-Meteo Historical Archive (Paris 48.86N, 2.35E)",
+    "rows": 1826
+  }
+}
